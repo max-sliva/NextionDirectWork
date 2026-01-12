@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="jssc-2.10.2-javadoc">
+    <CLASSES />
+    <JAVADOC>
+      <root url="jar://$PROJECT_DIR$/jssc-2.10.2-javadoc.jar!/" />
+    </JAVADOC>
+    <SOURCES />
+  </library>
+</component>

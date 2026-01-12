@@ -75,8 +75,15 @@ public class NextionController extends JFrame {
 
         try {
             // Nextion expects command + 0xFF 0xFF 0xFF
-            byte[] commandBytes = (cmd + "0xFF 0xFF 0xFF").getBytes();
-            int bytesWritten = serialPort.writeBytes(commandBytes, commandBytes.length);
+            byte[] cmdBytes = cmd.getBytes("US-ASCII");
+            byte[] fullCommand = new byte[cmdBytes.length + 3];
+            System.arraycopy(cmdBytes, 0, fullCommand, 0, cmdBytes.length);
+            fullCommand[cmdBytes.length] = (byte)0xFF;
+            fullCommand[cmdBytes.length + 1] = (byte)0xFF;
+            fullCommand[cmdBytes.length + 2] = (byte)0xFF;
+
+//            serialPort.writeBytes(fullCommand);
+            int bytesWritten = serialPort.writeBytes(fullCommand, fullCommand.length);
             log("➡️ Sent (" + bytesWritten + "B): '" + cmd + "'");
         } catch (Exception ex) {
             log("❌ Send error: " + ex.getMessage());
